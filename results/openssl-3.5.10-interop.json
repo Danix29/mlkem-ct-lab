@@ -11,8 +11,8 @@
       "openssl_encaps_to_rust_decap": true,
       "rust_encaps_to_openssl_decap": true,
       "implicit_rejection_exact_match": true,
-      "valid_ss_hex_prefix": "c396e00e700b2c45",
-      "rejected_ss_hex_prefix": "196c909eb7ea036a"
+      "valid_ss_hex_prefix": "730cd820deaaa34d",
+      "rejected_ss_hex_prefix": "2f054fce0280e0b9"
     },
     {
       "algorithm": "ML-KEM-768",
@@ -24,8 +24,8 @@
       "openssl_encaps_to_rust_decap": true,
       "rust_encaps_to_openssl_decap": true,
       "implicit_rejection_exact_match": true,
-      "valid_ss_hex_prefix": "46f049ca5d13f849",
-      "rejected_ss_hex_prefix": "c067f9a5f2363934"
+      "valid_ss_hex_prefix": "1a238356ede2a2b4",
+      "rejected_ss_hex_prefix": "89a3ce8dbc9b3a4e"
     },
     {
       "algorithm": "ML-KEM-1024",
@@ -37,8 +37,8 @@
       "openssl_encaps_to_rust_decap": true,
       "rust_encaps_to_openssl_decap": true,
       "implicit_rejection_exact_match": true,
-      "valid_ss_hex_prefix": "03dfd35359864f24",
-      "rejected_ss_hex_prefix": "3444530383a906f2"
+      "valid_ss_hex_prefix": "7ccdb8ac7c937477",
+      "rejected_ss_hex_prefix": "5b022ba7717f8107"
     }
   ]
 }

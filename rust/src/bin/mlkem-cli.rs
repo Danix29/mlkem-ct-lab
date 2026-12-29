@@ -1,11 +1,13 @@
 //! CLI driver for FIPS 203 interoperability testing and microbenchmarking.
 
 use mlkem_ct::{
-    decaps_internal, encaps_internal, keygen_internal, Params, ML_KEM_1024, ML_KEM_512, ML_KEM_768,
+    decaps_internal, encaps_internal, keygen_internal, validate_dk, validate_ek, Params,
+    ML_KEM_1024, ML_KEM_512, ML_KEM_768,
 };
 use std::env;
 use std::fs;
 use std::hint::black_box;
+use std::io::{self, BufRead, Write};
 use std::time::Instant;
 
 fn parse_param(s: &str) -> Result<Params, String> {
@@ -124,10 +126,84 @@ fn run_bench(iters: usize, json_out: Option<String>) -> Result<(), String> {
     Ok(())
 }
 
+fn run_acvp() -> Result<(), String> {
+    let stdin = io::stdin();
+    let stdout = io::stdout();
+    let mut out = io::BufWriter::new(stdout.lock());
+    for line_res in stdin.lock().lines() {
+        let line = line_res.map_err(|e| format!("stdin read: {e}"))?;
+        let trimmed = line.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        let parts: Vec<&str> = trimmed.split_whitespace().collect();
+        match parts.as_slice() {
+            ["KEYGEN", ps, d_hex, z_hex] => {
+                let p = parse_param(ps)?;
+                let d: [u8; 32] = decode_hex(d_hex)?
+                    .try_into()
+                    .map_err(|_| "d must be 32 bytes".to_string())?;
+                let z: [u8; 32] = decode_hex(z_hex)?
+                    .try_into()
+                    .map_err(|_| "z must be 32 bytes".to_string())?;
+                let mut ek = vec![0u8; p.ek_bytes];
+                let mut dk = vec![0u8; p.dk_bytes];
+                keygen_internal(p, &d, &z, &mut ek, &mut dk).map_err(|e| format!("{e:?}"))?;
+                writeln!(out, "{} {}", encode_hex(&ek), encode_hex(&dk))
+                    .map_err(|e| e.to_string())?;
+            }
+            ["ENCAPS", ps, ek_hex, m_hex] => {
+                let p = parse_param(ps)?;
+                let ek = decode_hex(ek_hex)?;
+                let m: [u8; 32] = decode_hex(m_hex)?
+                    .try_into()
+                    .map_err(|_| "m must be 32 bytes".to_string())?;
+                let mut ct = vec![0u8; p.ct_bytes];
+                let mut ss = [0u8; 32];
+                encaps_internal(p, &ek, &m, &mut ct, &mut ss).map_err(|e| format!("{e:?}"))?;
+                writeln!(out, "{} {}", encode_hex(&ct), encode_hex(&ss))
+                    .map_err(|e| e.to_string())?;
+            }
+            ["DECAP", ps, dk_hex, ct_hex] => {
+                let p = parse_param(ps)?;
+                let dk = decode_hex(dk_hex)?;
+                let ct = decode_hex(ct_hex)?;
+                let mut ss = [0u8; 32];
+                decaps_internal(p, &dk, &ct, &mut ss).map_err(|e| format!("{e:?}"))?;
+                writeln!(out, "{}", encode_hex(&ss)).map_err(|e| e.to_string())?;
+            }
+            ["CHECK_EK", ps, ek_hex] => {
+                let p = parse_param(ps)?;
+                let ek = decode_hex(ek_hex)?;
+                let res = if validate_ek(p, &ek).is_ok() {
+                    "PASS"
+                } else {
+                    "FAIL"
+                };
+                writeln!(out, "{res}").map_err(|e| e.to_string())?;
+            }
+            ["CHECK_DK", ps, dk_hex] => {
+                let p = parse_param(ps)?;
+                let dk = decode_hex(dk_hex)?;
+                let res = if validate_dk(p, &dk).is_ok() {
+                    "PASS"
+                } else {
+                    "FAIL"
+                };
+                writeln!(out, "{res}").map_err(|e| e.to_string())?;
+            }
+            _ => return Err(format!("invalid acvp command: {trimmed}")),
+        }
+    }
+    out.flush().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().collect();
     let cmd = args.get(1).map(String::as_str).unwrap_or("");
     match cmd {
+        "acvp" => run_acvp(),
         "keygen" => {
             let p = parse_param(&flag_val(&args, "--param")?)?;
             let seed = decode_hex(&flag_val(&args, "--seed-hex")?)?;
@@ -177,7 +253,7 @@ fn run() -> Result<(), String> {
                 .map_err(|_| "invalid --iters".to_string())?;
             run_bench(iters, opt_flag_val(&args, "--json-out"))
         }
-        _ => Err("usage: mlkem-cli <keygen|encaps|decap|bench> [flags]".to_string()),
+        _ => Err("usage: mlkem-cli <acvp|keygen|encaps|decap|bench> [flags]".to_string()),
     }
 }
 

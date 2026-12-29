@@ -46,6 +46,7 @@ def main() -> int:
             status = "LEAK" if row["leak_detected"] else "PASS"
             print(
                 f"{status:4s} {row['name']:<24} |t|={row['abs_t']:>7.3f}  "
+                f"qΔ={row['max_decile_diff_cyc']:>7.2f}  "
                 f"mean0={row['mean0_cyc']:>9.2f}  mean1={row['mean1_cyc']:>9.2f}  (n={samples:,})"
             )
             if expected_leak is True and not row["leak_detected"]:

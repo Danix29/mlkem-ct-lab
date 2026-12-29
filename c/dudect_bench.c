@@ -71,15 +71,45 @@ static void report(const char *name, const char *cls0, const char *cls1,
     uint64_t cap = all[(size_t)(combined_n * 0.95)];
     free(all);
 
+    uint64_t *c0 = (uint64_t *)malloc(n0 * sizeof(uint64_t));
+    uint64_t *c1 = (uint64_t *)malloc(n1 * sizeof(uint64_t));
+    size_t m0 = 0, m1 = 0;
     welford_t w0 = {0}, w1 = {0};
-    for (size_t i = 0; i < n0; i++) if (t0[i] <= cap) welford_update(&w0, (double)t0[i]);
-    for (size_t i = 0; i < n1; i++) if (t1[i] <= cap) welford_update(&w1, (double)t1[i]);
+    for (size_t i = 0; i < n0; i++) {
+        if (t0[i] <= cap) {
+            c0[m0++] = t0[i];
+            welford_update(&w0, (double)t0[i]);
+        }
+    }
+    for (size_t i = 0; i < n1; i++) {
+        if (t1[i] <= cap) {
+            c1[m1++] = t1[i];
+            welford_update(&w1, (double)t1[i]);
+        }
+    }
+    /* Nonparametric quantile shift (max |Q0(p) - Q1(p)| over deciles 0.1..0.9),
+     * complementing parametric Welch's |t| (cf. SILENT, arXiv:2504.19821). */
+    double max_decile_diff = 0.0;
+    if (m0 > 0 && m1 > 0) {
+        qsort(c0, m0, sizeof(uint64_t), cmp_u64);
+        qsort(c1, m1, sizeof(uint64_t), cmp_u64);
+        for (int d = 1; d <= 9; d++) {
+            double q0 = (double)c0[(size_t)((m0 - 1) * (d / 10.0))];
+            double q1 = (double)c1[(size_t)((m1 - 1) * (d / 10.0))];
+            double diff = fabs(q0 - q1);
+            if (diff > max_decile_diff) max_decile_diff = diff;
+        }
+    }
+    free(c0);
+    free(c1);
+
     double t_stat = welch_t(&w0, &w1);
     double abs_t = fabs(t_stat);
     printf("{\"name\":\"%s\",\"class0\":\"%s\",\"class1\":\"%s\","
            "\"samples_total\":%zu,\"mean0_cyc\":%.2f,\"mean1_cyc\":%.2f,"
-           "\"welch_t\":%.3f,\"abs_t\":%.3f,\"leak_detected\":%s}\n",
-           name, cls0, cls1, total, w0.mean, w1.mean, t_stat, abs_t,
+           "\"welch_t\":%.3f,\"abs_t\":%.3f,\"max_decile_diff_cyc\":%.2f,"
+           "\"leak_detected\":%s}\n",
+           name, cls0, cls1, total, w0.mean, w1.mean, t_stat, abs_t, max_decile_diff,
            abs_t > 4.5 ? "true" : "false");
 }
 

@@ -2,15 +2,17 @@
 
 <p align="center">
   <strong>From FIPS 203 equations to constant-time machine code.</strong><br>
-  Zero-dependency Rust implementation of <b>ML-KEM-512/768/1024</b> verified bit-for-bit against
-  <b>OpenSSL 3.5.10</b>, paired with a C11 <b>KyberSlash</b> lab, automated <code>objdump</code>
-  ISA audits, <b>Valgrind/TIMECOP</b> binary taint analysis, and <b><code>dudect</code></b> timing tests.
+  Zero-dependency Rust implementation of <b>ML-KEM-512/768/1024</b> validated against
+  <b>240/240 official NIST ACVP vectors</b> and <b>OpenSSL 3.5.10</b>, paired with a C11
+  <b>KyberSlash</b> lab, automated <code>objdump</code> ISA audits, <b>Valgrind/TIMECOP</b>
+  binary taint analysis, and <b><code>dudect</code></b> + quantile timing tests.
 </p>
 
 <p align="center">
-  <img alt="NIST FIPS 203" src="https://img.shields.io/badge/NIST-FIPS%20203%20(Final)-1f6feb?style=flat-square">
+  <a href="https://github.com/Danix29/mlkem-ct-lab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Danix29/mlkem-ct-lab/actions/workflows/ci.yml/badge.svg?style=flat-square"></a>
+  <a href="https://github.com/Danix29/mlkem-ct-lab/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/release-v1.0.0-1f6feb?style=flat-square"></a>
+  <img alt="NIST ACVP 240/240" src="https://img.shields.io/badge/NIST%20ACVP%20FIPS%20203-240%2F240-2ea043?style=flat-square">
   <img alt="Rust zero dependencies" src="https://img.shields.io/badge/Rust-zero%20dependencies-b7410e?style=flat-square">
-  <img alt="OpenSSL 3.5.10 interop" src="https://img.shields.io/badge/OpenSSL%203.5.10-bit--exact%20interop-2ea043?style=flat-square">
   <img alt="TIMECOP 0 errors" src="https://img.shields.io/badge/TIMECOP%20%2F%20Valgrind-0%20leaks-2ea043?style=flat-square">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-555?style=flat-square"></a>
 </p>
@@ -20,14 +22,28 @@
 > [!IMPORTANT]
 > **Summary of verified results (x86_64 Linux, OpenSSL 3.5.10, `valgrind-3.22.0`):**
 >
-> 1. **Bit-for-bit FIPS 203 interop (`ML-KEM-512 / 768 / 1024`):** deterministic `KeyGen_internal(d, z)` produces byte-identical `ek` and `dk` to OpenSSL 3.5.10; bidirectional `Encaps`/`Decaps` and **1-bit-flipped Fujisaki–Okamoto implicit rejection** match identically.
-> 2. **Live KyberSlash compiler trap caught (`objdump -d`):** vulnerable `/ 3329` emits **5 `DIV` instructions** under `gcc -Os` (and 5 under `clang -O0`). Our Barrett multiply-shift replacement (`M = 20,642,679`, `>> 36`) emits **0 `div`/`idiv`** across all 8 `{gcc, clang} × {-O0, -O2, -O3, -Os}` builds — and **0 across 11 Rust symbols** under both `opt-level=3` and `opt-level=s`.
-> 3. **Binary taint clean (`TIMECOP` / Valgrind):** negative control `--leaky` exits `42` (**501 errors caught**). Constant-time C11 kernels and compiled Rust `mlkem768_decaps` (secret `dk_pke` + `z` tainted across both valid and rejected ciphertexts) exit `0` (**0 errors**).
-> 4. **Black-box timing (`dudect`, 95%-cropped Welch's `|t|`):** early-exit negative control hits **`|t| = 5,576.21`**, whereas `ct_fo_select` (`1.36`), `poly_compress_d4_ct` (`0.70`), and **Rust `mlkem768_decaps`** (`0.09`, valid vs implicit-rejection paths) stay well below `|t| = 4.5`.
+> 1. **Official NIST ACVP FIPS 203 validation (`240/240`):** `75/75` `keyGen`, `75/75` `encapsulation`, `30/30` `decapsulation` (including modified-ciphertext implicit rejection), `30/30` `encapsulationKeyCheck` (§7.2), and `30/30` `decapsulationKeyCheck` (§7.3) pass identically via [`scripts/verify_acvp.py`](scripts/verify_acvp.py).
+> 2. **Bit-for-bit OpenSSL 3.5.10 interop (`ML-KEM-512 / 768 / 1024`):** deterministic `KeyGen_internal(d, z)` produces byte-identical `ek` and `dk` to OpenSSL 3.5.10; bidirectional `Encaps`/`Decaps` and **1-bit-flipped Fujisaki–Okamoto implicit rejection** match identically.
+> 3. **Live KyberSlash compiler trap caught (`objdump -d`):** vulnerable `/ 3329` emits **5 `DIV` instructions** under `gcc -Os` (and 5 under `clang -O0`). Our Barrett multiply-shift replacement (`M = 20,642,679`, `>> 36`) emits **0 `div`/`idiv`** across all 8 `{gcc, clang} × {-O0, -O2, -O3, -Os}` builds — and **0 across 11 Rust symbols** under both `opt-level=3` and `opt-level=s`.
+> 4. **Binary taint clean (`TIMECOP` / Valgrind):** negative control `--leaky` exits `42` (**501 errors caught**). Constant-time C11 kernels and compiled Rust `mlkem768_decaps` (secret `dk_pke` + `z` tainted across both valid and rejected ciphertexts) exit `0` (**0 errors**).
+> 5. **Black-box timing (`dudect` Welch's `|t|` + max decile shift):** early-exit negative control hits **`|t| = 18,392.52`** (`qΔ = 2,438.00 cyc`), whereas `ct_fo_select` (`0.74`, `qΔ = 0.00`), `poly_compress_d4_ct` (`1.82`, `qΔ = 0.00`, **2.09× faster** than `gcc -Os` `DIV`), and **Rust `mlkem768_decaps`** (`1.05`, `qΔ = 4,148 cyc` ≈ `0.81%` of `514k cyc` VM noise) stay below `|t| = 4.5`.
 
-Companion repositories: **[pq-tls-lab](https://github.com/Danix29/pq-tls-lab)** (TLS 1.3 wire & WAN measurements) · **[pqc-notes](https://github.com/Danix29/pqc-notes)** (study notes from primary standards, especially [Note 03: Module-LWE](https://github.com/Danix29/pqc-notes/blob/main/notes/03-lwe-and-module-lwe.md) and [Note 04: Side channels](https://github.com/Danix29/pqc-notes/blob/main/notes/04-side-channels-mlkem-mldsa.md)).
+Companion repositories: **[pq-tls-lab](https://github.com/Danix29/pq-tls-lab)** (TLS 1.3 wire & WAN measurements) · **[pqc-notes](https://github.com/Danix29/pqc-notes)** (study notes from primary standards, especially [Note 03: Module-LWE](https://github.com/Danix29/pqc-notes/blob/main/notes/03-lwe-and-module-lwe.md), [Note 04: Side channels](https://github.com/Danix29/pqc-notes/blob/main/notes/04-side-channels-mlkem-mldsa.md), and [Note 07: Constant-time ML-KEM in practice](https://github.com/Danix29/pqc-notes/blob/main/notes/07-constant-time-mlkem-in-practice.md)).
 
-## 1. Bit-for-bit OpenSSL 3.5.10 interoperability
+## 1. Official NIST ACVP FIPS 203 validation (`240/240`)
+
+Fetched directly from [`usnistgov/ACVP-Server`](https://github.com/usnistgov/ACVP-Server) (`ML-KEM-keyGen-FIPS203` and `ML-KEM-encapDecap-FIPS203`) and streamed through `mlkem-cli acvp` ([`scripts/verify_acvp.py`](scripts/verify_acvp.py), raw summary + SHA-256 digests: [`results/nist-acvp-fips203.json`](results/nist-acvp-fips203.json)):
+
+| ACVP function | Test type | ML-KEM-512 | ML-KEM-768 | ML-KEM-1024 | Total |
+|---|---|--:|--:|--:|--:|
+| `keyGen` (Alg 16) | AFT | 25/25 | 25/25 | 25/25 | **75/75** |
+| `encapsulation` (Alg 17) | AFT | 25/25 | 25/25 | 25/25 | **75/75** |
+| `decapsulation` (Alg 18, incl. modified `c`) | VAL | 10/10 | 10/10 | 10/10 | **30/30** |
+| `encapsulationKeyCheck` (§7.2, `< 3329`) | VAL | 10/10 | 10/10 | 10/10 | **30/30** |
+| `decapsulationKeyCheck` (§7.3, `H(ek)`) | VAL | 10/10 | 10/10 | 10/10 | **30/30** |
+| **Total** | | **80/80** | **80/80** | **80/80** | **240/240** |
+
+## 2. Bit-for-bit OpenSSL 3.5.10 interoperability
 
 Run via [`scripts/interop_openssl.py`](scripts/interop_openssl.py) (raw JSON: [`results/openssl-3.5.10-interop.json`](results/openssl-3.5.10-interop.json)):
 
@@ -39,7 +55,7 @@ Run via [`scripts/interop_openssl.py`](scripts/interop_openssl.py) (raw JSON: [`
 
 Key implementation invariant: final FIPS 203 Algorithm 13 hashes **`G(d || k)`** (with the domain-separator byte `k ∈ {2, 3, 4}` appended), and Algorithm 17 rejects any encapsulation key with a 12-bit coefficient `>= 3329` (§7.2).
 
-## 2. KyberSlash assembly audit (`objdump -d`)
+## 3. KyberSlash assembly audit (`objdump -d`)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/asm-audit-dark.svg">
@@ -57,7 +73,7 @@ return (uint16_t)(q_hat & ((1ULL << d) - 1ULL));
 
 Raw results: [`results/asm-audit.md`](results/asm-audit.md) · [`results/asm-audit.json`](results/asm-audit.json).
 
-## 3. Valgrind / `TIMECOP` binary taint audit
+## 4. Valgrind / `TIMECOP` binary taint audit
 
 Executed by [`scripts/run_timecop.py`](scripts/run_timecop.py) using `<valgrind/memcheck.h>` (`VALGRIND_MAKE_MEM_UNDEFINED`, `--error-exitcode=42`, `--track-origins=yes`):
 
@@ -69,25 +85,27 @@ Executed by [`scripts/run_timecop.py`](scripts/run_timecop.py) using `<valgrind/
 
 Public fields `ek` (`dk[1152..2336]`) and `H(ek)` (`dk[2336..2368]`) remain defined so FIPS 203 §7.3's public decapsulation-key hash check runs accurately while every secret polynomial and implicit-rejection secret is fully tainted.
 
-## 4. `dudect` Welch's *t*-test timing analysis
+## 5. `dudect` Welch's *t*-test & nonparametric quantile timing
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dudect-dark.svg">
   <img alt="Log-scale bar chart of Welch |t| statistics from dudect timing tests against the 4.5 leakage threshold." src="docs/dudect-light.svg" width="100%">
 </picture>
 
-| Target | Class 0 vs Class 1 | Samples | Mean 0 (cyc) | Mean 1 (cyc) | Welch `\|t\|` | Status |
-|---|---|--:|--:|--:|--:|---|
-| `leaky_fo_select` | mismatch @ 0 vs 1087 | 200,000 | 28.54 | 1,629.16 | **5,576.21** | LEAK (control) |
-| `kyberslash2_d4_vuln_Os` | `u = 2` vs `u = 3320` (`gcc -Os` `DIV`) | 200,000 | 556.96 | 557.02 | 1.13 | No diff on this CPU ¹ |
-| `ct_fo_select` | mismatch @ 0 vs 1087 | 200,000 | 1,783.50 | 1,781.18 | 1.36 | PASS |
-| `poly_compress_d4_ct` | `u = 2` vs `u = 3320` (Barrett) | 200,000 | 323.83 | 323.81 | 0.70 | PASS (**1.72× faster**) |
-| **`rust_mlkem768_decaps`** | valid `ct` vs corrupted `ct` (FO reject) | 20,000 | 456,834.88 | 456,867.31 | **0.09** | PASS |
+In addition to parametric Welch's `|t|`, [`c/dudect_bench.c`](c/dudect_bench.c) reports `max_decile_diff_cyc` — the maximum `|Q₀(p) − Q₁(p)|` across deciles `p = 0.1 … 0.9` after p95 cropping — as a distribution-free quantile check inspired by [`SILENT`](https://arxiv.org/abs/2504.19821) (Dunsche et al., 2025):
+
+| Target | Class 0 vs Class 1 | Samples | Mean 0 (cyc) | Mean 1 (cyc) | Welch `\|t\|` | Max decile Δ (cyc) | Status |
+|---|---|--:|--:|--:|--:|--:|---|
+| `leaky_fo_select` | mismatch @ 0 vs 1087 | 200,000 | 26.30 | 2,433.60 | **18,392.52** | **2,438.00** | LEAK (control) |
+| `kyberslash2_d4_vuln_Os` | `u = 2` vs `u = 3320` (`gcc -Os` `DIV`) | 200,000 | 540.38 | 540.45 | 0.94 | 0.00 | No diff on this CPU ¹ |
+| `ct_fo_select` | mismatch @ 0 vs 1087 | 200,000 | 1,402.65 | 1,402.72 | 0.74 | 0.00 | PASS |
+| `poly_compress_d4_ct` | `u = 2` vs `u = 3320` (Barrett) | 200,000 | 258.05 | 258.10 | 1.82 | 0.00 | PASS (**2.09× faster**) |
+| **`rust_mlkem768_decaps`** | valid `ct` vs corrupted `ct` (FO reject) | 20,000 | 513,986.93 | 515,224.37 | **1.05** | 4,148.00 (0.81%) | PASS |
 
 > [!NOTE]
-> ¹ **Why testing the compiled binary matters:** on this x86_64 host VM, `gcc -Os` `kyberslash2_d4_vuln_Os` did not exceed `|t| > 4.5` at `n = 200,000` (unlike Cortex-A7/M4 or Zen 2 boundaries cited in the [KyberSlash paper](https://kyberslash.cr.yp.to/papers.html)), **yet `objdump -d` proved 5 live `DIV` instructions were emitted**. Relying on black-box timing alone on one CPU would silently ship a vulnerable binary — which is why real PQC audits layer `objdump`, `TIMECOP`, and `dudect` / `SILENT`.
+> ¹ **Why testing the compiled binary matters:** on this x86_64 host VM, `gcc -Os` `kyberslash2_d4_vuln_Os` showed `|t| = 0.94` and `qΔ = 0.00` at `n = 200,000` (unlike Cortex-A7/M4 or Zen 2 boundaries cited in the [KyberSlash paper](https://kyberslash.cr.yp.to/papers.html)), **yet `objdump -d` proved 5 live `DIV` instructions were emitted**. Relying on black-box timing alone on one CPU would silently ship a vulnerable binary — which is why real PQC audits layer `objdump`, `TIMECOP`, and `dudect` / `SILENT`.
 
-## 5. Pure zero-dependency Rust performance
+## 6. Pure zero-dependency Rust performance
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/mlkem-perf-dark.svg">
@@ -106,9 +124,10 @@ Scalar, zero-dependency Rust (`opt-level=3`, `lto="thin"`, `500` iterations afte
 
 ```bash
 make test       # cargo fmt --check, clippy -D warnings, 13 Rust unit tests
+make acvp       # stream all 240 official NIST ACVP FIPS 203 vectors
 make asm        # objdump div/idiv audit across gcc/clang × 4 flags + Rust -O3/-Os
 make timecop    # Valgrind memcheck taint suite (negative control + C11 + Rust FFI)
-make dudect     # rdtsc + Welch's t-test suite
+make dudect     # rdtsc + Welch's t-test + max decile shift suite
 make bench      # 500-iter microbenchmark for ML-KEM-512/768/1024
 make charts     # regenerate all 6 light/dark SVGs
 make lint       # ruff check scripts && mypy --strict scripts
@@ -129,22 +148,22 @@ rust/
   src/sampling.rs        SampleNTT & branchless SamplePolyCBD_eta
   src/kem.rs             K-PKE & ML-KEM internal APIs (G(d || k), §7.2/§7.3, FO implicit reject)
   src/ffi.rs             C ABI exports for auditing compiled libmlkem_ct.a
-  src/bin/mlkem-cli.rs   CLI for interop & benchmarking
+  src/bin/mlkem-cli.rs   CLI for ACVP streaming, OpenSSL interop & benchmarking
 c/
   kyberslash.h           shared header for C11 kernels & Rust FFI
   kyberslash_vuln.c      intentionally vulnerable KyberSlash1/2 & early-exit FO select
   kyberslash_ct.c        constant-time Barrett multiply-shift & branchless FO select
   valgrind_timecop.c     TIMECOP memcheck taint harness
-  dudect_bench.c         serialized rdtsc + Welch's t-test harness
-scripts/                 interop_openssl.py, audit_asm.py, run_timecop.py, run_dudect.py, plot_ct.py
-results/                 verified JSON/Markdown outputs from all audits & OpenSSL interop
+  dudect_bench.c         serialized rdtsc + Welch's t-test + max decile shift harness
+scripts/                 verify_acvp.py, interop_openssl.py, audit_asm.py, run_timecop.py, run_dudect.py, plot_ct.py
+results/                 verified JSON/Markdown outputs (incl. nist-acvp-fips203.json)
 docs/                    6 light/dark SVG charts
-.github/workflows/ci.yml Rust fmt/clippy/test + asm audit + Valgrind TIMECOP + SVG validation
+.github/workflows/ci.yml Rust fmt/clippy/test + 240/240 ACVP + asm audit + Valgrind TIMECOP + SVGs
 ```
 
 ## Limitations & security
 
-See [`SECURITY.md`](SECURITY.md): this is an educational/research auditing lab, not a production cryptographic library. No SIMD (AVX2/NEON), masking against power/EM DPA, or formal machine-checked proof is included yet; those belong in future work (e.g., `mlkem-ct` + `SILENT` statistical testing + official NIST ACVP vector ingestion).
+See [`SECURITY.md`](SECURITY.md): this is an educational/research auditing lab, not a production cryptographic library. No SIMD (AVX2/NEON), masking against power/EM DPA, or formal machine-checked proof (`hax`/`Jasmin`) is included yet; timing results were collected on a shared virtualized x86_64 host rather than a bare-metal isolated core or Cortex-M4 board.
 
 ## License & citation
 

@@ -1,4 +1,4 @@
-.PHONY: test build interop asm timecop dudect bench charts lint all
+.PHONY: test build acvp interop asm timecop dudect bench charts lint all
 
 test:
 	cargo fmt --manifest-path rust/Cargo.toml -- --check
@@ -7,6 +7,9 @@ test:
 
 build:
 	cargo build --manifest-path rust/Cargo.toml --release
+
+acvp: build
+	python3 scripts/verify_acvp.py
 
 interop: build
 	python3 scripts/interop_openssl.py
@@ -30,4 +33,4 @@ lint:
 	ruff check scripts
 	mypy --strict scripts
 
-all: test build asm timecop dudect bench charts lint
+all: test build acvp asm timecop dudect bench charts lint

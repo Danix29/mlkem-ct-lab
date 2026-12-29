@@ -14,5 +14,7 @@ pub mod ntt;
 pub mod params;
 pub mod sampling;
 
-pub use kem::{decaps_internal, encaps_internal, keygen_internal, KemError};
+pub use kem::{
+    decaps_internal, encaps_internal, keygen_internal, validate_dk, validate_ek, KemError,
+};
 pub use params::{Params, ML_KEM_1024, ML_KEM_512, ML_KEM_768};

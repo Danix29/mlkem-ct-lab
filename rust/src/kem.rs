@@ -164,6 +164,21 @@ pub fn validate_ek(p: Params, ek: &[u8]) -> Result<(), KemError> {
     Ok(())
 }
 
+/// Validate decapsulation key length and embedded `H(ek)` hash check (FIPS 203 §7.3).
+pub fn validate_dk(p: Params, dk: &[u8]) -> Result<(), KemError> {
+    if dk.len() != p.dk_bytes {
+        return Err(KemError::InvalidLength);
+    }
+    let ek_off = p.dk_pke_bytes();
+    let h_off = ek_off + p.ek_bytes;
+    let ek = &dk[ek_off..h_off];
+    let h = &dk[h_off..h_off + 32];
+    if sha3_256(&[ek]) != h {
+        return Err(KemError::InvalidDecapsulationKeyHash);
+    }
+    Ok(())
+}
+
 /// FIPS 203 Algorithm 17: `ML-KEM.Encaps_internal(ek, m)`.
 pub fn encaps_internal(
     p: Params,
@@ -194,7 +209,8 @@ pub fn decaps_internal(
     ct: &[u8],
     ss_out: &mut [u8; 32],
 ) -> Result<(), KemError> {
-    if dk.len() != p.dk_bytes || ct.len() != p.ct_bytes {
+    validate_dk(p, dk)?;
+    if ct.len() != p.ct_bytes {
         return Err(KemError::InvalidLength);
     }
     let dk_pke_len = p.dk_pke_bytes();
@@ -206,12 +222,6 @@ pub fn decaps_internal(
     let ek = &dk[ek_off..h_off];
     let h = &dk[h_off..z_off];
     let z = &dk[z_off..z_off + 32];
-
-    // Public §7.3 hash-check on encapsulation key embedded in dk.
-    let h_calc = sha3_256(&[ek]);
-    if h_calc != h {
-        return Err(KemError::InvalidDecapsulationKeyHash);
-    }
 
     let mut m_prime = kpke_decrypt(p, dk_pke, ct);
     let mut g = sha3_512(&[&m_prime, h]);

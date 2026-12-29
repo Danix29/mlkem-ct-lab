@@ -33,8 +33,10 @@ jobs:
         run: |
           ruff check scripts
           mypy --strict scripts
-      - name: Build Rust release library
-        run: cargo build --manifest-path rust/Cargo.toml --lib --release
+      - name: Build Rust release library and CLI
+        run: cargo build --manifest-path rust/Cargo.toml --release
+      - name: NIST ACVP FIPS 203 (240/240 vectors)
+        run: python3 scripts/verify_acvp.py
       - name: Assembly div/idiv audit (gcc/clang × -O0/-O2/-O3/-Os + Rust -O3/-Os)
         run: python3 scripts/audit_asm.py
       - name: Valgrind/TIMECOP dynamic binary taint audit
