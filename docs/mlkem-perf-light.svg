@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="302" viewBox="0 0 760 302" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" role="img" aria-label="Mean latency in microseconds of zero-dependency Rust FIPS 203 ML-KEM operations">
+<rect width="760" height="302" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" font-weight="600" fill="#1f2328">mlkem-ct (zero-dep Rust) latency per operation</text>
+<text x="20" y="50" font-size="12" fill="#59636e">Single-threaded opt-level=3 + thin LTO, constant-time Barrett arithmetic (no SIMD).</text>
+<rect x="20" y="64" width="10" height="10" rx="2" fill="#2a78d6"/>
+<text x="35" y="73" font-size="12" fill="#1f2328">KeyGen</text>
+<rect x="115" y="64" width="10" height="10" rx="2" fill="#1baf7a"/>
+<text x="130" y="73" font-size="12" fill="#1f2328">Encaps</text>
+<rect x="210" y="64" width="10" height="10" rx="2" fill="#eb6834"/>
+<text x="225" y="73" font-size="12" fill="#1f2328">Decaps</text>
+<line x1="120.0" y1="90" x2="120.0" y2="268" stroke="#d1d9e0" stroke-width="1"/>
+<text x="120.0" y="284" font-size="11" fill="#59636e" text-anchor="middle">0</text>
+<line x1="257.5" y1="90" x2="257.5" y2="268" stroke="#d1d9e0" stroke-width="1"/>
+<text x="257.5" y="284" font-size="11" fill="#59636e" text-anchor="middle">100</text>
+<line x1="395.0" y1="90" x2="395.0" y2="268" stroke="#d1d9e0" stroke-width="1"/>
+<text x="395.0" y="284" font-size="11" fill="#59636e" text-anchor="middle">200</text>
+<line x1="532.5" y1="90" x2="532.5" y2="268" stroke="#d1d9e0" stroke-width="1"/>
+<text x="532.5" y="284" font-size="11" fill="#59636e" text-anchor="middle">300</text>
+<line x1="670.0" y1="90" x2="670.0" y2="268" stroke="#d1d9e0" stroke-width="1"/>
+<text x="670.0" y="284" font-size="11" fill="#59636e" text-anchor="middle">400</text>
+<text x="670" y="299" font-size="11" fill="#59636e" text-anchor="end">µs / operation (lower is faster)</text>
+<text x="108" y="124" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end">ML-KEM-512</text>
+<rect x="120" y="100" width="126.3" height="12" rx="2" fill="#2a78d6"><title>ML-KEM-512 keygen_us: 91.8 us</title></rect>
+<text x="252.3" y="110" font-size="10" fill="#1f2328">91.8 µs</text>
+<rect x="120" y="116" width="144.8" height="12" rx="2" fill="#1baf7a"><title>ML-KEM-512 encaps_us: 105.3 us</title></rect>
+<text x="270.8" y="126" font-size="10" fill="#1f2328">105.3 µs</text>
+<rect x="120" y="132" width="204.6" height="12" rx="2" fill="#eb6834"><title>ML-KEM-512 decaps_us: 148.8 us</title></rect>
+<text x="330.6" y="142" font-size="10" fill="#1f2328">148.8 µs</text>
+<text x="108" y="184" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end">ML-KEM-768</text>
+<rect x="120" y="160" width="181.6" height="12" rx="2" fill="#2a78d6"><title>ML-KEM-768 keygen_us: 132.1 us</title></rect>
+<text x="307.6" y="170" font-size="10" fill="#1f2328">132.1 µs</text>
+<rect x="120" y="176" width="227.9" height="12" rx="2" fill="#1baf7a"><title>ML-KEM-768 encaps_us: 165.8 us</title></rect>
+<text x="353.9" y="186" font-size="10" fill="#1f2328">165.8 µs</text>
+<rect x="120" y="192" width="310.2" height="12" rx="2" fill="#eb6834"><title>ML-KEM-768 decaps_us: 225.6 us</title></rect>
+<text x="436.2" y="202" font-size="10" fill="#1f2328">225.6 µs</text>
+<text x="108" y="244" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end">ML-KEM-1024</text>
+<rect x="120" y="220" width="278.4" height="12" rx="2" fill="#2a78d6"><title>ML-KEM-1024 keygen_us: 202.5 us</title></rect>
+<text x="404.4" y="230" font-size="10" fill="#1f2328">202.5 µs</text>
+<rect x="120" y="236" width="339.7" height="12" rx="2" fill="#1baf7a"><title>ML-KEM-1024 encaps_us: 247.0 us</title></rect>
+<text x="465.7" y="246" font-size="10" fill="#1f2328">247.0 µs</text>
+<rect x="120" y="252" width="448.6" height="12" rx="2" fill="#eb6834"><title>ML-KEM-1024 decaps_us: 326.2 us</title></rect>
+<text x="574.6" y="262" font-size="10" fill="#1f2328">326.2 µs</text>
+</svg>

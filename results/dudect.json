@@ -1,0 +1,60 @@
+{
+  "threshold_abs_t": 4.5,
+  "results": [
+    {
+      "name": "leaky_fo_select",
+      "class0": "mismatch_idx_0",
+      "class1": "mismatch_idx_1087",
+      "samples_total": 200000,
+      "mean0_cyc": 28.54,
+      "mean1_cyc": 1629.16,
+      "welch_t": -5576.211,
+      "abs_t": 5576.211,
+      "leak_detected": true
+    },
+    {
+      "name": "kyberslash2_d4_vuln_Os",
+      "class0": "low_u",
+      "class1": "high_u",
+      "samples_total": 200000,
+      "mean0_cyc": 556.96,
+      "mean1_cyc": 557.02,
+      "welch_t": -1.126,
+      "abs_t": 1.126,
+      "leak_detected": false
+    },
+    {
+      "name": "ct_fo_select",
+      "class0": "mismatch_idx_0",
+      "class1": "mismatch_idx_1087",
+      "samples_total": 200000,
+      "mean0_cyc": 1783.5,
+      "mean1_cyc": 1781.18,
+      "welch_t": 1.359,
+      "abs_t": 1.359,
+      "leak_detected": false
+    },
+    {
+      "name": "poly_compress_d4_ct",
+      "class0": "low_u",
+      "class1": "high_u",
+      "samples_total": 200000,
+      "mean0_cyc": 323.83,
+      "mean1_cyc": 323.81,
+      "welch_t": 0.703,
+      "abs_t": 0.703,
+      "leak_detected": false
+    },
+    {
+      "name": "rust_mlkem768_decaps",
+      "class0": "valid_ct",
+      "class1": "corrupted_ct_reject",
+      "samples_total": 20000,
+      "mean0_cyc": 456834.88,
+      "mean1_cyc": 456867.31,
+      "welch_t": -0.085,
+      "abs_t": 0.085,
+      "leak_detected": false
+    }
+  ]
+}

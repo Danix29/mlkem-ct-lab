@@ -1,0 +1,7 @@
+rust/target/
+rust/target-opts/
+__pycache__/
+*.o
+*.pyc
+.mypy_cache/
+.ruff_cache/

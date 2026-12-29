@@ -1,0 +1,20 @@
+[package]
+name = "mlkem-ct"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency constant-time FIPS 203 (ML-KEM) implementation with C FFI for binary side-channel auditing."
+license = "MIT"
+
+[lib]
+name = "mlkem_ct"
+crate-type = ["rlib", "staticlib"]
+
+[[bin]]
+name = "mlkem-cli"
+path = "src/bin/mlkem-cli.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

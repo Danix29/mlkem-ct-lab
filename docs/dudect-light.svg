@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="294" viewBox="0 0 760 294" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" role="img" aria-label="Welch t-test absolute values from dudect timing leakage benchmark">
+<rect width="760" height="294" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" font-weight="600" fill="#1f2328">dudect timing check: Welch's |t| (log scale)</text>
+<text x="20" y="50" font-size="12" fill="#59636e">Randomized interleaved rdtsc trials, 95th-percentile cropped. Leak threshold |t| &gt; 4.5.</text>
+<line x1="210.0" y1="78" x2="210.0" y2="256" stroke="#d1d9e0" stroke-width="1"/>
+<text x="210.0" y="272" font-size="10" font-weight="400" fill="#59636e" text-anchor="middle">0</text>
+<line x1="245.9" y1="78" x2="245.9" y2="256" stroke="#d1d9e0" stroke-width="1"/>
+<text x="245.9" y="272" font-size="10" font-weight="400" fill="#59636e" text-anchor="middle">1</text>
+<line x1="298.3" y1="78" x2="298.3" y2="256" stroke="#b42318" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="298.3" y="272" font-size="10" font-weight="600" fill="#b42318" text-anchor="middle">|t|=4.5</text>
+<line x1="334.2" y1="78" x2="334.2" y2="256" stroke="#d1d9e0" stroke-width="1"/>
+<text x="334.2" y="272" font-size="10" font-weight="400" fill="#59636e" text-anchor="middle">10</text>
+<line x1="413.6" y1="78" x2="413.6" y2="256" stroke="#d1d9e0" stroke-width="1"/>
+<text x="413.6" y="272" font-size="10" font-weight="400" fill="#59636e" text-anchor="middle">50</text>
+<line x1="449.0" y1="78" x2="449.0" y2="256" stroke="#d1d9e0" stroke-width="1"/>
+<text x="449.0" y="272" font-size="10" font-weight="400" fill="#59636e" text-anchor="middle">100</text>
+<line x1="532.0" y1="78" x2="532.0" y2="256" stroke="#d1d9e0" stroke-width="1"/>
+<text x="532.0" y="272" font-size="10" font-weight="400" fill="#59636e" text-anchor="middle">500</text>
+<text x="664" y="288" font-size="11" fill="#59636e" text-anchor="end">Welch |t| (log₁₀(1 + |t|) scale)</text>
+<text x="200" y="108" font-size="11" fill="#1f2328" text-anchor="end">leaky_fo_select</text>
+<rect x="210" y="94" width="446.8" height="18" rx="3" fill="#b42318"><title>leaky_fo_select: |t|=5576.211</title></rect>
+<text x="662.8" y="108" font-size="10" font-weight="600" fill="#b42318">5576.21 (LEAK)</text>
+<text x="200" y="142" font-size="11" fill="#1f2328" text-anchor="end">kyberslash2_d4_vuln_Os</text>
+<rect x="210" y="128" width="39.1" height="18" rx="3" fill="#1baf7a"><title>kyberslash2_d4_vuln_Os: |t|=1.126</title></rect>
+<text x="255.1" y="142" font-size="10" font-weight="600" fill="#1baf7a">1.13 (PASS)</text>
+<text x="200" y="176" font-size="11" fill="#1f2328" text-anchor="end">ct_fo_select</text>
+<rect x="210" y="162" width="44.4" height="18" rx="3" fill="#1baf7a"><title>ct_fo_select: |t|=1.359</title></rect>
+<text x="260.4" y="176" font-size="10" font-weight="600" fill="#1baf7a">1.36 (PASS)</text>
+<text x="200" y="210" font-size="11" fill="#1f2328" text-anchor="end">poly_compress_d4_ct</text>
+<rect x="210" y="196" width="27.6" height="18" rx="3" fill="#1baf7a"><title>poly_compress_d4_ct: |t|=0.703</title></rect>
+<text x="243.6" y="210" font-size="10" font-weight="600" fill="#1baf7a">0.70 (PASS)</text>
+<text x="200" y="244" font-size="11" fill="#1f2328" text-anchor="end">rust_mlkem768_decaps</text>
+<rect x="210" y="230" width="4.2" height="18" rx="3" fill="#1baf7a"><title>rust_mlkem768_decaps: |t|=0.085</title></rect>
+<text x="220.2" y="244" font-size="10" font-weight="600" fill="#1baf7a">0.09 (PASS)</text>
+</svg>

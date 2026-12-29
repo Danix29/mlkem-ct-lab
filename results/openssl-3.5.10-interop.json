@@ -1,0 +1,44 @@
+{
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "results": [
+    {
+      "algorithm": "ML-KEM-512",
+      "ek_bytes": 800,
+      "dk_bytes": 1632,
+      "ct_bytes": 768,
+      "keygen_ek_exact_match": true,
+      "keygen_dk_exact_match": true,
+      "openssl_encaps_to_rust_decap": true,
+      "rust_encaps_to_openssl_decap": true,
+      "implicit_rejection_exact_match": true,
+      "valid_ss_hex_prefix": "c396e00e700b2c45",
+      "rejected_ss_hex_prefix": "196c909eb7ea036a"
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "ek_bytes": 1184,
+      "dk_bytes": 2400,
+      "ct_bytes": 1088,
+      "keygen_ek_exact_match": true,
+      "keygen_dk_exact_match": true,
+      "openssl_encaps_to_rust_decap": true,
+      "rust_encaps_to_openssl_decap": true,
+      "implicit_rejection_exact_match": true,
+      "valid_ss_hex_prefix": "46f049ca5d13f849",
+      "rejected_ss_hex_prefix": "c067f9a5f2363934"
+    },
+    {
+      "algorithm": "ML-KEM-1024",
+      "ek_bytes": 1568,
+      "dk_bytes": 3168,
+      "ct_bytes": 1568,
+      "keygen_ek_exact_match": true,
+      "keygen_dk_exact_match": true,
+      "openssl_encaps_to_rust_decap": true,
+      "rust_encaps_to_openssl_decap": true,
+      "implicit_rejection_exact_match": true,
+      "valid_ss_hex_prefix": "03dfd35359864f24",
+      "rejected_ss_hex_prefix": "3444530383a906f2"
+    }
+  ]
+}

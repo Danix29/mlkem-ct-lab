@@ -1,0 +1,29 @@
+{
+  "valgrind_version": "valgrind-3.22.0",
+  "results": [
+    {
+      "mode": "--leaky",
+      "exit_code": 42,
+      "expected_exit_code": 42,
+      "valgrind_errors": 501,
+      "stdout": "leaky out[0]=0xbb",
+      "passed": true
+    },
+    {
+      "mode": "--c-ct",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "valgrind_errors": 0,
+      "stdout": "c-ct acc=1024 out[0]=0xbb",
+      "passed": true
+    },
+    {
+      "mode": "--rust-mlkem",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "valgrind_errors": 0,
+      "stdout": "rust-mlkem ok ss[0]=0x30 rej[0]=0x70",
+      "passed": true
+    }
+  ]
+}

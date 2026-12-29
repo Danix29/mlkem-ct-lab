@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you cite this lab or its constant-time audit results, please reference it as below."
+title: "mlkem-ct-lab: zero-dependency constant-time FIPS 203 (ML-KEM) with KyberSlash, TIMECOP, and dudect verification"
+type: software
+version: "0.1.0"
+date-released: "2026-12-29"
+authors:
+  - family-names: "del Nogal Buchanan"
+    given-names: "Daniel"
+license: MIT
+keywords:
+  - post-quantum cryptography
+  - ML-KEM
+  - FIPS 203
+  - constant-time
+  - KyberSlash
+  - side-channel analysis
+  - Rust
+  - Valgrind
+  - dudect

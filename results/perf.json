@@ -1,0 +1,8 @@
+{
+  "implementation": "mlkem-ct (zero-dependency Rust, opt-level=3, LTO=thin)",
+  "results": [
+    {"param": "ML-KEM-512", "iters": 500, "keygen_us": 91.82, "encaps_us": 105.30, "decaps_us": 148.81, "keygen_ops_s": 10891.0, "encaps_ops_s": 9497.0, "decaps_ops_s": 6719.8},
+    {"param": "ML-KEM-768", "iters": 500, "keygen_us": 132.08, "encaps_us": 165.77, "decaps_us": 225.62, "keygen_ops_s": 7571.4, "encaps_ops_s": 6032.4, "decaps_ops_s": 4432.2},
+    {"param": "ML-KEM-1024", "iters": 500, "keygen_us": 202.48, "encaps_us": 247.03, "decaps_us": 326.23, "keygen_ops_s": 4938.8, "encaps_ops_s": 4048.1, "decaps_ops_s": 3065.3}
+  ]
+}

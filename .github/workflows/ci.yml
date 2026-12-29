@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Check formatting, lints, and unit tests
+        run: |
+          cargo fmt --manifest-path rust/Cargo.toml -- --check
+          cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+          cargo test --manifest-path rust/Cargo.toml
+          cargo build --manifest-path rust/Cargo.toml --release
+
+  audit:
+    needs: rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Install compilers, objdump, Valgrind, ruff, mypy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc clang binutils valgrind
+          pip install ruff mypy
+      - name: Lint Python scripts
+        run: |
+          ruff check scripts
+          mypy --strict scripts
+      - name: Build Rust release library
+        run: cargo build --manifest-path rust/Cargo.toml --lib --release
+      - name: Assembly div/idiv audit (gcc/clang × -O0/-O2/-O3/-Os + Rust -O3/-Os)
+        run: python3 scripts/audit_asm.py
+      - name: Valgrind/TIMECOP dynamic binary taint audit
+        run: python3 scripts/run_timecop.py
+      - name: Regenerate and validate SVGs
+        run: |
+          python3 scripts/plot_ct.py
+          python3 -c "import pathlib, xml.etree.ElementTree as ET; [ET.fromstring(p.read_text()) for p in pathlib.Path('docs').glob('*.svg')]"

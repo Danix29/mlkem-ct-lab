@@ -1,0 +1,246 @@
+{
+  "c_matrix": [
+    {
+      "target": "c_vuln",
+      "compiler": "gcc",
+      "opt": "-O0",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_vuln": 0,
+        "poly_compress_d4_vuln": 0,
+        "poly_compress_d5_vuln": 0,
+        "poly_compress_d10_vuln": 0,
+        "poly_compress_d11_vuln": 0
+      }
+    },
+    {
+      "target": "c_vuln",
+      "compiler": "gcc",
+      "opt": "-O2",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_vuln": 0,
+        "poly_compress_d4_vuln": 0,
+        "poly_compress_d5_vuln": 0,
+        "poly_compress_d10_vuln": 0,
+        "poly_compress_d11_vuln": 0
+      }
+    },
+    {
+      "target": "c_vuln",
+      "compiler": "gcc",
+      "opt": "-O3",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_vuln": 0,
+        "poly_compress_d4_vuln": 0,
+        "poly_compress_d5_vuln": 0,
+        "poly_compress_d10_vuln": 0,
+        "poly_compress_d11_vuln": 0
+      }
+    },
+    {
+      "target": "c_vuln",
+      "compiler": "gcc",
+      "opt": "-Os",
+      "total_div_insns": 5,
+      "symbols": {
+        "poly_tomsg_vuln": 1,
+        "poly_compress_d4_vuln": 1,
+        "poly_compress_d5_vuln": 1,
+        "poly_compress_d10_vuln": 1,
+        "poly_compress_d11_vuln": 1
+      }
+    },
+    {
+      "target": "c_vuln",
+      "compiler": "clang",
+      "opt": "-O0",
+      "total_div_insns": 5,
+      "symbols": {
+        "poly_tomsg_vuln": 1,
+        "poly_compress_d4_vuln": 1,
+        "poly_compress_d5_vuln": 1,
+        "poly_compress_d10_vuln": 1,
+        "poly_compress_d11_vuln": 1
+      }
+    },
+    {
+      "target": "c_vuln",
+      "compiler": "clang",
+      "opt": "-O2",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_vuln": 0,
+        "poly_compress_d4_vuln": 0,
+        "poly_compress_d5_vuln": 0,
+        "poly_compress_d10_vuln": 0,
+        "poly_compress_d11_vuln": 0
+      }
+    },
+    {
+      "target": "c_vuln",
+      "compiler": "clang",
+      "opt": "-O3",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_vuln": 0,
+        "poly_compress_d4_vuln": 0,
+        "poly_compress_d5_vuln": 0,
+        "poly_compress_d10_vuln": 0,
+        "poly_compress_d11_vuln": 0
+      }
+    },
+    {
+      "target": "c_vuln",
+      "compiler": "clang",
+      "opt": "-Os",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_vuln": 0,
+        "poly_compress_d4_vuln": 0,
+        "poly_compress_d5_vuln": 0,
+        "poly_compress_d10_vuln": 0,
+        "poly_compress_d11_vuln": 0
+      }
+    },
+    {
+      "target": "c_ct",
+      "compiler": "gcc",
+      "opt": "-O0",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_ct": 0,
+        "poly_compress_d4_ct": 0,
+        "poly_compress_d5_ct": 0,
+        "poly_compress_d10_ct": 0,
+        "poly_compress_d11_ct": 0,
+        "ct_verify_1088": 0,
+        "ct_fo_select": 0
+      }
+    },
+    {
+      "target": "c_ct",
+      "compiler": "gcc",
+      "opt": "-O2",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_ct": 0,
+        "poly_compress_d4_ct": 0,
+        "poly_compress_d5_ct": 0,
+        "poly_compress_d10_ct": 0,
+        "poly_compress_d11_ct": 0,
+        "ct_verify_1088": 0,
+        "ct_fo_select": 0
+      }
+    },
+    {
+      "target": "c_ct",
+      "compiler": "gcc",
+      "opt": "-O3",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_ct": 0,
+        "poly_compress_d4_ct": 0,
+        "poly_compress_d5_ct": 0,
+        "poly_compress_d10_ct": 0,
+        "poly_compress_d11_ct": 0,
+        "ct_verify_1088": 0,
+        "ct_fo_select": 0
+      }
+    },
+    {
+      "target": "c_ct",
+      "compiler": "gcc",
+      "opt": "-Os",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_ct": 0,
+        "poly_compress_d4_ct": 0,
+        "poly_compress_d5_ct": 0,
+        "poly_compress_d10_ct": 0,
+        "poly_compress_d11_ct": 0,
+        "ct_verify_1088": 0,
+        "ct_fo_select": 0
+      }
+    },
+    {
+      "target": "c_ct",
+      "compiler": "clang",
+      "opt": "-O0",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_ct": 0,
+        "poly_compress_d4_ct": 0,
+        "poly_compress_d5_ct": 0,
+        "poly_compress_d10_ct": 0,
+        "poly_compress_d11_ct": 0,
+        "ct_verify_1088": 0,
+        "ct_fo_select": 0
+      }
+    },
+    {
+      "target": "c_ct",
+      "compiler": "clang",
+      "opt": "-O2",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_ct": 0,
+        "poly_compress_d4_ct": 0,
+        "poly_compress_d5_ct": 0,
+        "poly_compress_d10_ct": 0,
+        "poly_compress_d11_ct": 0,
+        "ct_verify_1088": 0,
+        "ct_fo_select": 0
+      }
+    },
+    {
+      "target": "c_ct",
+      "compiler": "clang",
+      "opt": "-O3",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_ct": 0,
+        "poly_compress_d4_ct": 0,
+        "poly_compress_d5_ct": 0,
+        "poly_compress_d10_ct": 0,
+        "poly_compress_d11_ct": 0,
+        "ct_verify_1088": 0,
+        "ct_fo_select": 0
+      }
+    },
+    {
+      "target": "c_ct",
+      "compiler": "clang",
+      "opt": "-Os",
+      "total_div_insns": 0,
+      "symbols": {
+        "poly_tomsg_ct": 0,
+        "poly_compress_d4_ct": 0,
+        "poly_compress_d5_ct": 0,
+        "poly_compress_d10_ct": 0,
+        "poly_compress_d11_ct": 0,
+        "ct_verify_1088": 0,
+        "ct_fo_select": 0
+      }
+    }
+  ],
+  "rust": [
+    {
+      "target": "rust_mlkem_ct",
+      "compiler": "rustc",
+      "opt": "opt-level=3",
+      "total_div_insns": 0,
+      "symbols_scanned": 11,
+      "symbols_with_div": {}
+    },
+    {
+      "target": "rust_mlkem_ct",
+      "compiler": "rustc",
+      "opt": "opt-level=s",
+      "total_div_insns": 0,
+      "symbols_scanned": 11,
+      "symbols_with_div": {}
+    }
+  ]
+}
